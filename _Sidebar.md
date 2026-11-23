@@ -1,0 +1,24 @@
+**[[Home]]**
+
+**Get started**
+- [[Setup]]
+- [[Usage]]
+- [[Home screen]]
+
+**During the stream**
+- [[Settings]]
+- [[Commands]]
+- [[Chat and bot]]
+- [[Overlays]]
+- [[Rehearse]]
+- [[Capture]]
+
+**After the stream**
+- [[Post stream]]
+- [[Render clips]]
+- [[Claude and MCP]]
+- [[Library and CLI]]
+
+**More**
+- [Plugin guide](https://github.com/DilicalFlame/aftercast/blob/main/docs/plugins/README.md)
+- [[Development]]
