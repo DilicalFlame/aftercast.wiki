@@ -12,20 +12,38 @@ This writes `aftercast.toml` (config), templates and state folders. Edit
 
 ## 2. YouTube access (Google Cloud, once)
 
-1. Create a project in the [Google Cloud console](https://console.cloud.google.com) and enable
-   **YouTube Data API v3**.
-2. **Google Auth Platform**: fill in branding, add the scope
-   `.../auth/youtube.force-ssl` (nothing else), add yourself as a test user, then
-   **Publish app** (in Testing mode the sign-in expires after about 7 days). You do not need
-   to submit it for verification for your own use.
-3. **Clients**: create an OAuth client of type **Desktop app**, download its JSON and save it
-   as `P:\Streams\state\client_secret.json`.
-4. Sign in:
+aftercast has no server and no shared Google app. You create a small Google Cloud project of your own, and the credentials stay on your computer (the sign-in token goes to Windows Credential Manager). It takes about ten minutes and is free.
+
+1. **Project and API.** In the [Google Cloud console](https://console.cloud.google.com) create a project (any name), then open APIs & Services, Library, and enable **YouTube Data API v3**.
+2. **Consent screen.** Open **Google Auth Platform** and fill in branding: an app name, your email as support contact and developer contact. Choose audience **External**.
+3. **Scope.** Under Data Access add exactly one scope, `https://www.googleapis.com/auth/youtube.force-ssl`. It is marked sensitive, which is expected. aftercast asks for nothing else (see [Privacy](https://github.com/DilicalFlame/aftercast/blob/main/PRIVACY.md)).
+4. **Test user.** Under Audience add the Google account that owns your YouTube channel.
+5. **Publish app.** On the Audience page press **Publish app** so the status reads **In production**. While it says **Testing**, Google expires the sign-in after about 7 days. You do not need to submit the app for verification. Verification is only for apps with many users, and you will be the only one.
+6. **OAuth client.** Under Clients create a client of type **Desktop app**, download its JSON and save it as `<home>\state\client_secret.json` (for example `P:\Streams\state\client_secret.json`).
+7. **Sign in.**
 
    ```powershell
-   aftercast auth login    # browser opens; "unverified app" > Advanced > continue
-   aftercast auth status   # shows your channel and today's quota
+   aftercast auth login    # a browser opens
+   aftercast auth status   # your channel and today's quota
    ```
+
+   Google shows **Google hasn't verified this app**. That is expected for your own project: choose **Advanced**, then **Go to (your app name) (unsafe)**, tick the YouTube permission and continue.
+
+**Quota.** YouTube gives a project 10,000 units a day, reset at midnight Pacific Time. Reading chat costs 5 units per connection, a chat reply 20, a description push around 50. A five hour stream with an active chat uses roughly 2,000 to 3,000 units. `aftercast auth status` shows what is left.
+
+### Troubleshooting sign-in
+
+| What you see | Cause and fix |
+|---|---|
+| `Error 403: access_denied`, "has not completed the Google verification process" | The account you signed in with is not a test user. Add it under Audience, or sign in with the channel's account |
+| Sign-in worked, then fails after about a week | The app is still in **Testing**. Press **Publish app**, delete the token with `aftercast auth logout` and sign in again |
+| `invalid_client` or "client secret not found" | The JSON is missing at `<home>\state\client_secret.json`, or the client is not of type **Desktop app**. Create a new Desktop client |
+| `accessNotConfigured` or "API has not been used" | YouTube Data API v3 is not enabled in the project the client belongs to |
+| `quotaExceeded` | The daily 10,000 units are used up. It resets at midnight Pacific, or you can request more quota in the Google Cloud console |
+| Browser says the account has no YouTube channel | Pick the Google account (or brand account) that owns the channel in the account chooser |
+| Clock or token errors | `aftercast doctor` shows clock skew and keyring status. Sync your Windows clock |
+
+Home screen checks (`aftercast doctor`) show YouTube sign-in status too. To remove access later run `aftercast auth logout` and revoke it at <https://myaccount.google.com/permissions>.
 
 ## 3. OBS (30.2 or newer)
 
