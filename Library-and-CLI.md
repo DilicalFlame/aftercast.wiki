@@ -19,6 +19,7 @@ aftercast rehearse           try scenes and overlays with OBS, without going liv
 aftercast auth login | status | logout | obs
 aftercast shell-hook pwsh    print the PowerShell snippet for shell capture
 aftercast post [SESSION]     process a finished session
+aftercast desc [SESSION]     print the description as the stream would push it; --push uploads it
 aftercast render [SESSION]   render ai/suggestions.json
 aftercast mcp                MCP server on stdio, for Claude
 aftercast sessions            list every session: episode, status, length, how far post and render got (--json)
