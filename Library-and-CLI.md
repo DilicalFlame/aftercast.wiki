@@ -21,6 +21,7 @@ aftercast shell-hook pwsh    print the PowerShell snippet for shell capture
 aftercast post [SESSION]     process a finished session
 aftercast render [SESSION]   render ai/suggestions.json
 aftercast mcp                MCP server on stdio, for Claude
+aftercast sessions            list every session: episode, status, length, how far post and render got (--json)
 aftercast library search Q   search the transcripts of every session
 ```
 
