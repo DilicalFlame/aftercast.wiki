@@ -19,6 +19,9 @@
 - [[Claude and MCP]]
 - [[Library and CLI]]
 
+**Reference**
+- [[CLI reference]]
+
 **More**
 - [Plugin guide](https://github.com/DilicalFlame/aftercast/blob/main/docs/plugins/README.md)
 - [[Development]]

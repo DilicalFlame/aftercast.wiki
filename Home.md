@@ -23,6 +23,10 @@ A terminal companion for live coding streams on YouTube. The [README](https://gi
 - [[Claude and MCP]]: the MCP server and the clips skill
 - [[Library and CLI]]: library search, every command, local API
 
+## Reference
+
+- [[CLI reference]]: every command and option, with examples
+
 ## Extend and contribute
 
 - Overlay plugins: [developer guide in the repo](https://github.com/DilicalFlame/aftercast/blob/main/docs/plugins/README.md)
