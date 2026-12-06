@@ -53,14 +53,37 @@ Home screen checks (`aftercast doctor`) show YouTube sign-in status too. To remo
    `Starting Soon`, `Ending`).
 
 
-## 4. Check
+## 4. Local models
+
+```powershell
+winget install astral-sh.uv
+aftercast setup
+```
+
+Installs everything that runs on your own GPU under `<home>\tools`: Python, faster-whisper
+and the Whisper model, OCR, and, as the config asks for them, the correction model
+(`post.correct`, `post.emotion`), the voice separation models (`post.clean`, on by default,
+about 280 MB) and the tone of voice model (`post.voice`). Voice separation and tone of voice
+share their own Python with CUDA PyTorch in `<home>\tools\voice`. Rerun `setup` after
+changing these settings; what is already installed is kept. Only the NVIDIA driver is needed
+from outside. Details: [[Post stream]].
+
+If you use [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui), its
+models can be copied instead of downloaded. Copy `1_HP-UVR.pth` (from `models\VR_Models`),
+`UVR-MDX-NET-Inst_HQ_3.onnx` (from `models\MDX_Net_Models`), and `htdemucs.yaml` with
+`955717e8-8726e21a.th` (from `models\Demucs_Models\v3_v4_repo`) into
+`<home>\tools\models\uvr` before running `setup`. UVR is usually installed in
+`%LOCALAPPDATA%\Programs\Ultimate Vocal Remover`.
+
+## 5. Check
 
 ```powershell
 aftercast doctor
 ```
 
-Shows config, tools, clock skew, keyring and OBS status. Missing whisper/CUDA only matters
-for post-processing ([[Post stream]]).
+Shows config, tools, the transcriber and CUDA, OCR, the correction model, voice separation
+(`cleaner`), clock skew, keyring and OBS status. Missing models only matter for
+post-processing ([[Post stream]]).
 
 
 Next: [[Overlays]] (optional), then [[Usage]].
