@@ -2,12 +2,14 @@
 
 ```powershell
 aftercast https://www.youtube.com/live/VIDEO_ID   # start or resume the session for a stream
-aftercast                                         # resume the last session
+aftercast                                         # asks: a livestream or a project, and which series
+aftercast --series rdd                            # a livestream in rdd, without the menu
 ```
 
 Accepted links: `youtube.com/live/ID`, `youtu.be/ID`, `watch?v=ID`, YouTube Studio
 livestreaming links, or the bare 11-character id. Quitting and running the same command
-again resumes the session where it left off.
+again resumes the session where it left off. For an episode made from your own files, see
+[[Projects]].
 
 ## Keys
 

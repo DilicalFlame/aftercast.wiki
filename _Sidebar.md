@@ -13,6 +13,9 @@
 - [[Rehearse]]
 - [[Capture]]
 
+**Projects**
+- [[Projects]]
+
 **After the stream**
 - [[Post stream]]
 - [[Render clips]]

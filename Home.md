@@ -16,6 +16,10 @@ A terminal companion for live coding streams on YouTube. The [README](https://gi
 - [[Rehearse]]: try everything without going live, the scene editor
 - [[Capture]]: keys and shell capture, and what is never recorded
 
+## Projects
+
+- [[Projects]]: episodes from your own video or audio files, and the start menu
+
 ## After the stream
 
 - [[Post stream]]: `aftercast post`, transcription, OCR
