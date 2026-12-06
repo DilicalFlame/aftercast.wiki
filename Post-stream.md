@@ -1,16 +1,20 @@
 # After the stream: `aftercast post`
 
 `aftercast post` turns the last session (or `aftercast post 2026-11-19_ep042`) into an
-AI-ready dataset under the session's `derived/` folder:
+AI-ready dataset under the session's `derived/` folder. It works the same on a [[project|Projects]],
+which has no VOD and, when it is audio only, no frames:
 
 | Stage | Output |
 |---|---|
 | `ingest` | `media/master.mp4` (recording files joined, or linked if there is one MP4), `media/master.json` |
 | `vod`, `calibrate` | with `post.use_vod`: the YouTube VOD and its exact offset to the recording |
 | `audio` | `media/audio16k.wav` |
+| `clean` | with `post.clean` (on by default): the voice alone, `media/vocals.flac` and `media/vocals16k.wav`; transcription and pauses hear it |
 | `vocab` | `derived/vocab.json`: this stream's terms, from what you typed, ran, committed and wrote |
 | `transcribe` | `derived/words.json`, and `transcript.srt` and `transcript.txt` with the same short cues (at most two 42-character lines and 6 s each, split at pauses and sentence ends; the .txt has one `[HH:MM:SS]` line per cue); nothing said in privacy mode |
 | `correct` | with `post.correct`: misheard terms fixed by a local model, listed in `derived/corrections.json` |
+| `emotion` | with `post.emotion`: what each sentence expresses, as `emotion` on its segment in `words.json` |
+| `voice` | with `post.voice`: how each sentence sounds, as `voice` on its segment in `words.json` |
 | `silence` | `derived/silence.json` |
 | `git` | `git.jsonl`: commits in `capture.git_roots` made during the stream |
 | `frames` | `derived/frames/*.jpg` every `frame_interval_s` and at scene changes, near-duplicates dropped |
@@ -23,7 +27,8 @@ AI-ready dataset under the session's `derived/` folder:
 
 Stages whose inputs did not change are skipped, so rerunning is cheap and resumes after a
 failure. `--from frames` reruns from a stage on, `--only transcribe` one stage, `--force`
-everything; `--language hi` overrides `post.language` for this run. Each tool's command line
+everything; `--language hi` overrides `post.language` for this run (a project keeps its own
+`--language` and `--whisper-model` from `project new`). Each tool's command line
 and output go to `derived/logs/<stage>.log`. Nothing from privacy mode or around a leaked
 secret is kept in frames, transcript or the index.
 
@@ -81,3 +86,39 @@ Set `post.whisper_compute_type = "int8_float16"` if large-v3 runs out of VRAM. w
 (`post.transcriber = "whisperx"`, also installed by `aftercast setup`) and whisper.cpp (`post.transcriber = "whisper-cpp"`,
 `post.whisper_model` = path of a ggml `.bin`) work too.
 
+## The clean voice
+
+With `post.clean = true` (the default) the `clean` stage separates the voice from noise,
+breath, room tone and music before anything listens, the way
+[Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui) does in Ensemble
+Mode: three separation models each estimate the vocals and **Min Spec** keeps, in every
+frequency band, the quietest estimate, so what any one of them took for noise is gone.
+
+| Setting | Default |
+|---|---|
+| `post.clean_models` | `["1_HP-UVR.pth", "UVR-MDX-NET-Inst_HQ_3.onnx", "htdemucs.yaml"]`: VR Arch 1_HP-UVR, MDX-Net Inst HQ 3, Demucs v4 htdemucs |
+| `post.clean_algorithm` | `uvr_min_spec` (also `uvr_max_spec`, `avg_wave`, `min_fft`, ...) |
+
+It runs [audio-separator](https://github.com/nomadkaraoke/python-audio-separator), the Python
+port of UVR's code, on the GPU, at about a fifth of real time (4 minutes for a 19 minute
+recording on a laptop GPU). Transcription, pause detection, `voice` and the chunks of
+`aftercast edit` then hear `media/vocals16k.wav`, and [[Editing]] cuts `out/` from
+`media/vocals.flac`. What it changes, measured on a Hindi diary: Whisper wrote words for breath and
+room noise 11 times instead of 57, and pauses come out sharper, so retakes land in their own
+chunks. Word spelling stayed about the same.
+`aftercast setup` installs it; `post.clean = false` turns it off.
+
+## Emotions
+
+`post.emotion = true` has the correction model read each sentence and name what it
+expresses: `neutral`, `joy`, `excitement`, `amusement`, `curiosity`, `surprise`, `confusion`,
+`frustration`, `anger`, `sadness`, `fear` or `disgust`. It is written as `emotion` on each
+segment of `derived/words.json`, and the MCP transcript tool returns it.
+
+`post.voice = true` listens instead: emotion2vec+ (`post.voice_model`, about 5 GB with CUDA
+PyTorch, on the GPU) hears each sentence. Its `voice` on each segment has the model's top
+emotion and `p`, a `shift` where the sentence leans to an emotion well beyond how the speaker
+usually sounds in that recording (a calm voice alone reads as "sad" to the model, so only the
+shift is telling), an `intensity` of `calm`, `normal` or `raised` from loudness and pitch
+against the recording's median, and `loud_db`, `pitch_hz` and `pace_wps` (words per second).
+Both are off by default; turn them on and rerun `aftercast setup`.
