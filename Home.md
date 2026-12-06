@@ -19,6 +19,7 @@ A terminal companion for live coding streams on YouTube. The [README](https://gi
 ## Projects
 
 - [[Projects]]: episodes from your own video or audio files, and the start menu
+- [[Editing]]: cut retakes and long pauses into one finished file, undoably
 
 ## After the stream
 

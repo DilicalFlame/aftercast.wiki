@@ -15,6 +15,7 @@
 
 **Projects**
 - [[Projects]]
+- [[Editing]]
 
 **After the stream**
 - [[Post stream]]
