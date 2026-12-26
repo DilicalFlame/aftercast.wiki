@@ -1,9 +1,11 @@
 **[[Home]]**
 
 **Get started**
+- [[App]]
 - [[Setup]]
 - [[Usage]]
 - [[Home screen]]
+- [[Recording]]
 
 **During the stream**
 - [[Settings]]
@@ -16,6 +18,13 @@
 **Projects**
 - [[Projects]]
 - [[Editing]]
+- [[Editor]]
+
+**Make videos**
+- [[Video]]
+- [[Storyboard]]
+- [[Asset library]]
+- [[Motion]]
 
 **After the stream**
 - [[Post stream]]

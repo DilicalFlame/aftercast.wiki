@@ -58,3 +58,18 @@ on stream again. Anywhere in the Inbox, `u` undoes the last one you handled. Mes
 
 Panes with little in them shrink to fit, so the busy ones get the room.
 
+## Screenshots
+
+![TUI while live](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/live-tui.png)
+
+![Question in the Inbox](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/question-tui.png)
+
+![Adding a chapter](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/chapter.png)
+
+![Help](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/help.png)
+
+![The :end countdown](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/end-command.png)
+
+![Ending screen](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/ending-tui.png)
+
+![Stream ended](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/ended-tui.png)

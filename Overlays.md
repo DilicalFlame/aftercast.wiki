@@ -52,8 +52,8 @@ form, skins, movable parts and sample data. Packages can be signed (`plugin keyg
 --sign`) and listed in a registry (`[plugin_registry]`, `plugin search`). See [docs/plugins](https://github.com/DilicalFlame/aftercast/blob/main/docs/plugins/README.md).
 
 The **status bar** (`/overlay/status`, add it as a Browser source like the others) is a thin
-bar; its height is its frame's height. Now, BRB, latency, chapters and toast can **dock** in it
-(`dock = true`, the switch in the editor): they give up their own frame and share the bar as
+bar; its height is its frame's height. Now, BRB, latency, chapters and toast can **dock** in it,
+and so can any plugin that asks to (see below). Docking is `dock = true`, or the switch in the editor: they give up their own frame and share the bar as
 segments, each wearing its own overlay's skin (select a docked overlay and the strip under the
 video offers its status bar looks); the bar itself only has a color and opacity. A docked overlay
 whose source is switched off in the scene on air leaves the bar. **Hide while these show** (`hide_when = ["question"]`) fades an overlay out while any
@@ -63,6 +63,35 @@ of the picked overlays is on screen, e.g. keys while a question shows.
 of the docked segments, `animate` (they slide in and out, a changed value flashes) and
 `marquee` (they scroll left forever like a ticker, `speed` in px/s).
 
+**Dockable plugins.** A plugin whose `overlay.toml` has a `[dock]` section (`label = "Time"`, up to
+12 letters, digits, spaces and `-`) can sit in the status bar as a segment, like the built-in ones:
+the editor offers it the same "Show in the status bar" switch (saved as `[plugins.<id>] dock =
+true`, plus `pin` for the ticker). In the bar the plugin's page is loaded with `?seg`
+(`ac.seg` is `true`) and draws only its value; the bar adds the label and sizes the segment to
+the page. `examples/user-plugins/clock` is one: the date and time as `DD/MM/YYYY hh:mm:ss`,
+redrawn every 5 seconds (`aftercast plugin add examples/user-plugins/clock`); its settings have a
+switch to drop the word "Time" so the bar shows just the date and time (any plugin gets that
+switch by declaring a `bool` param named `dock_label`). It replaces the old
+built-in "Show the time" option, which is gone (`extras = ["clock"]` in an old config is ignored).
+`examples/user-plugins/welcome` greets each viewer on their first message of a stream ("Welcome,
+name, thanks for joining!") for a few seconds, queued if several arrive together, centered in the
+status bar when docked. Its settings: the message (`{name}`), a different "welcome back" message
+for people who chatted on an earlier stream (aftercast remembers channel ids in
+`state/chatters.txt`; delete it to forget them), seconds on screen, animation, skipping the owner,
+moderators, supporters or listed bots (Nightbot). It can't greet silent viewers or new channel
+subscribers: YouTube's chat doesn't announce them.
+`examples/user-plugins/awake` is a counter that docks as `AWAKE 19h 42m`: it counts from a time you
+set (`07:00` means the last time the clock showed 07:00, or a full `2026-12-18 07:00`), from when
+this computer started (desktop uptime) or from when the stream went live. It has five formats,
+days after 24 hours, a prefix and suffix, an option to turn red after N hours, and how often it
+redraws (seconds).
+`examples/user-plugins/sleep` and `duck` let viewers play along with chat commands. Add silent
+commands to `[bot.commands]` (`sleep = { text = "", reply = "overlay" }`, `duck = ...`): no text
+means nothing is said in chat, the command still counts and still obeys the bot's cooldowns.
+Sleep shows `SLEEP told 5×` (the count is kept by aftercast, since the run started); Duck shows a
+duck that hops and says "quack!" for a few seconds when someone uses `!duck`.
+Details for authors: [docs/plugins/editor.md](https://github.com/DilicalFlame/aftercast/blob/main/docs/plugins/editor.md#docking-in-the-status-bar).
+
 **Super Chat alert** (`/overlay/alert`, another Browser source): every Super Chat and
 membership plays an animation in the alert's frame, with sound effects. Skins: `dino` (a
 Chrome dino jumps over the words of "viewer donated 500", then grabs a coin), `pacman` (eats
@@ -71,7 +100,7 @@ put that edge on the top of your facecam), `coins` (the amount bounces in and bu
 coins) and `neon` (a sign powers on). Everything is drawn and synthesized in code, no files.
 The editor's **Play alert** and **Play sound** buttons try one; `[overlay.sound]` (`enabled`,
 `volume`) sets the sound. The alert's audio goes through OBS (tick "Control audio via OBS" on
-its Browser source); the rehearse page's mock player plays the same effects for a Super Chat
+its Browser source); a rehearsal plays the same effects for a Super Chat
 (the speaker button in its chat turns that off). Pair it with `hide_when = ["alert"]` on the
 status bar to let the alert take over the bar's place.
 
@@ -134,3 +163,4 @@ nothing selected the strip shows skin packs, worn by every overlay without its o
 `<home>\overlays\skins\<overlay>\<name>.css`; they show up in the strip and reload in OBS
 when saved.
 
+![The overlay editor in the app](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/desktop-overlays.jpg)

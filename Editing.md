@@ -14,7 +14,8 @@ mic in one go and saying a sentence again when it comes out wrong.
 - **The clean voice.** With `post.clean` on (the default), `out/` is cut from the voice alone
   (`media/vocals.flac`), so it has no background noise.
 
-Audio projects only for now ([[Projects]]); run `aftercast post` on the project first.
+Works on [[Projects]], recordings and streams (a picture project exports `.mp4`); run
+`aftercast post` first. The [[Editor]] does the same edits in the app.
 
 ## Chunks
 

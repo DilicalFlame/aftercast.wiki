@@ -55,3 +55,8 @@ Global hotkeys work while another app (your editor) has focus: `Ctrl+Alt+M` mark
 `Ctrl+Alt+C` checkpoint, `Ctrl+Alt+B` BRB, `Ctrl+Alt+P` privacy. Configure them in
 `[hotkeys]`.
 
+## Screenshots
+
+![Home, columns layout](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/home-columns.png)
+
+![Home, tabs layout](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/home-tabs.png)

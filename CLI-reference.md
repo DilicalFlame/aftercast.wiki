@@ -96,6 +96,14 @@ and whenever something does not work.
 Practice with the real OBS and overlays but no YouTube broadcast: a demo chat, and overlay
 files reload in OBS when saved. Its episodes go to the `rehearse` series. See [[Rehearse]].
 
+### `aftercast record`
+
+Record with OBS, without streaming. See [[Recording]].
+
+### `aftercast move-home <TO>`
+
+Rename or move the home folder; paths inside, `AFTERCAST_HOME` and the shell hook follow.
+
 ## Sessions and series
 
 ### `aftercast sessions`
@@ -134,6 +142,15 @@ aftercast rm <SESSION> [-y]
 
 Deletes one episode's folder from disk, after asking (`-y` does not ask). Videos on YouTube
 stay.
+
+### `aftercast mv <SESSION> <SERIES>`
+
+Move an episode to another series: renumbered and its folder renamed.
+
+### `aftercast chapter`
+
+`list` (default), `add --at <time> <title>`, `move --at <time> <id>`, `rename`, `rm`. Times are
+seconds or `1:02:03` in the recording. `--session` picks the session.
 
 ## Projects
 
@@ -244,6 +261,27 @@ aftercast edit cut C24-C25 C45 --why retake
 aftercast edit undo
 ```
 
+### `aftercast editor [SESSION]`
+
+Opens a project in the app: a folder name, an episode or `latest`. Without one, Home. See [[Editor]].
+
+### `aftercast open [PLACE]`
+
+Opens the app at a place, such as `live` or `editor/latest/spelling`; `--list` shows the places. See [[App]].
+
+## Videos, storyboard and assets
+
+| Command | Subcommands | Guide |
+|---|---|---|
+| `aftercast video` | `list`, `show`, `layer`, `key`, `fill`, `frame` | [[Video]] |
+| `aftercast board` | `fill`, `render`, `show`, `transitions`, `paste`, `tail`, `reverse` | [[Storyboard]] |
+| `aftercast shape` | `format`, `make`, `add` | [[Storyboard]] |
+| `aftercast favorite` | `list`, `save`, `add`, `remove` | [[Storyboard]] |
+| `aftercast assets` | `add`, `fetch`, `process`, `find`, `branches`, `show`, `rm`, `clean`, `view`, `key` | [[Asset library]] |
+| `aftercast motion` | `new`, `board`, `sheet`, `still`, `events`, `render`, `mix`, `synth`, `loudness`, `cutout`, `grid`, `track`, `matte`, `blender` | [[Motion]] |
+
+`aftercast help <command> <subcommand>` prints every option.
+
 ## Search
 
 ### `aftercast find`
@@ -320,6 +358,10 @@ aftercast overlay new <ID> [--template plain|svelte] [--dir <PATH>] [--name <NAM
 Creates a new overlay project, ready for `plugin add`. `ID` is 1 to 32 of `a-z 0-9 - _`.
 `plain` is HTML, CSS and JS with no build; `svelte` is Svelte 5 with Vite.
 
+### `aftercast overlay edit`
+
+The overlay editor on its own, with OBS and no session, in the app.
+
 ### `aftercast plugin`
 
 | Command | Does |
@@ -333,6 +375,11 @@ Creates a new overlay project, ready for `plugin add`. `ID` is 1 to 32 of `a-z 0
 | `plugin keygen <NAME>` | Make a signing key (the secret stays in `<home>\state\plugin-keys`) |
 
 ## Claude and the shell
+
+### `aftercast skills`
+
+`install` puts the edit, clips, storyboard and motion skills in `~/.claude/skills`
+(`--force` replaces a folder aftercast did not write); `list` shows which are up to date.
 
 ### `aftercast mcp`
 

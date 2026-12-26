@@ -2,6 +2,8 @@
 
 ## 1. Home folder
 
+With [[App|the installer]], the welcome page does this step. From a terminal:
+
 ```powershell
 aftercast init --home P:\Streams
 setx AFTERCAST_HOME P:\Streams      # then open a new terminal

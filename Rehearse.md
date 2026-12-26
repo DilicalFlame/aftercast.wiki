@@ -14,15 +14,13 @@ each: `{"after_ms": 3000, "author": "ana", "text": "hi", "mod": false, "member":
 "amount": "₹100.00"}`. Save any file in `<home>\overlays\` and OBS reloads the overlays a
 moment later, so you can restyle them while watching.
 
-The rehearse also opens **the rehearse page** in your browser
-(`http://127.0.0.1:7878/rehearse`), a stand-in for the stream page: your OBS output (through
-OBS Virtual Camera, which aftercast starts; allow camera access once), the title and live timer,
-the description as last pushed (with a note when the README changed since), and the live chat.
-Type into the chat as a viewer, member, moderator or yourself (the owner), with any name, or
-send a Super Chat; command chips fill in `!q`, `!chapter`, `!lat` and the rest. Bot replies
-appear in the chat like on YouTube. The video has no sound; listen in OBS.
+The command opens [[App|the app]] on the rehearsal (in the app: the three dots on **Go live**, then
+**Rehearse**). It is the live page with one thing more, **Play the viewers**: write as a viewer, a
+member or a moderator, ask a question, or send a Super Chat.
 
-**Edit scenes** on the rehearse page turns it into a scene editor: layers on the left,
+![The overlay editor](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/desktop-overlays.jpg)
+
+**Edit scenes** opens the Overlays tab, a scene editor: layers on the left,
 the video in the middle with every overlay playing sample content, and the selected
 overlay's style on the right. Each overlay lays out in a frame, as in a design tool: drag it
 to move (it snaps to the canvas edges and center), drag a corner to scale it, a side to
@@ -71,4 +69,3 @@ rehearse replaces the previous one. It never uses up an episode number, never be
 last session (`aftercast post` without a session, `latest` in MCP and resuming with plain
 `aftercast` still mean your last real stream) and never spends today's YouTube quota.
 Sessions can also be named by episode everywhere: `aftercast post 42` or `ep042`.
-

@@ -27,3 +27,10 @@ volume and a mute switch (`Space` mutes, `h/l` change the volume by 1 dB, `r` se
 the sources of every scene with a show/hide switch (`●` marks the scene on air). Changes go
 straight to OBS. A muted mic also shows as MIC MUTED in the status bar, whoever muted it.
 
+## Screenshots
+
+![Settings](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/settings.png)
+
+In [[App|the app]] every setting has its own page, and a search finds it:
+
+![Settings in the app](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/desktop-settings.jpg)

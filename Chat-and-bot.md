@@ -46,3 +46,8 @@ YouTube description on every save, including the chapter list. Templates use
 `{{ variable }}` syntax. The description is pushed at stream start, at the end
 (`:finalize`) and whenever you press `s` then `Enter`.
 
+## Screenshots
+
+![Description preview](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/description-preview.png)
+
+![README in Neovim](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/readme-edit.png)
