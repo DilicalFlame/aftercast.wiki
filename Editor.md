@@ -64,7 +64,7 @@ Drag the line between two parts to size them: the panels, the right side, the ti
 click on it gives the first size back.
 
 The cutting rules are on [[Editing]]; the app and `aftercast edit` work on the same undoable
-edits. **Export** makes the file in `out/`.
+edits. **Export**, the last panel at the left, makes the file in `out/`.
 
 ## The other views
 
