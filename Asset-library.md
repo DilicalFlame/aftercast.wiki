@@ -17,10 +17,12 @@ aftercast assets clean                                   # duplicates and too sm
 aftercast assets view                                    # the library in the editor
 ```
 
-Sources: Openverse, NASA, the Prelinger Archives, Wikimedia Commons, Freesound and Pixabay.
-The last two need a key, stored in the OS keyring: `aftercast assets key freesound`. Check
+Sources: Openverse, NASA, the Prelinger Archives, Wikimedia Commons, Freesound, Pixabay, Pexels and Giphy.
+The last four need a free key of your own, kept in Windows Credential Manager: add it in **Settings,
+Keys and privacy** or with `aftercast assets key freesound`. Check
 each asset's license; `find --free` keeps only those that ask for no credit.
 
-In the [[Editor]]'s Library view, type to search captions or press `Enter` to search by
-what is shown. The branches ticked in a project are its own, and
+In the app the library has a tab of its own. Type to search what is written about a picture, or press
+`Enter` to search by what it shows: "a quiet street at night". The folders are along the top, **Online**
+looks through the sources, and files can be dropped anywhere on the page. The branches ticked in a project are its own, and
 `assets find --project <name>` looks only there.

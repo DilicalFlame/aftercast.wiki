@@ -6,6 +6,26 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo fmt --all --check
 ```
 
+## The app
+
+`crates/ac-app` is the window (Tauri 2), `app/` its pages (Svelte), `crates/aftercast` the engine and the
+`aftercast` command. Build the pages first, they are put into the program:
+
+```powershell
+npm ci --prefix app
+npm run build --prefix app
+npm test --prefix app
+npm run names --prefix app             # finds names used but never defined
+cargo run -p ac-app
+```
+
+`crates/ac-setup` draws the installer: NSIS does the work and this gives it the look of the app.
+`crates/ac-app/look.ps1` builds it, for 32-bit as every NSIS installer is; the bundler runs it by itself.
+
+How a version is made and reaches people: [How Aftercast updates itself](https://github.com/DilicalFlame/aftercast/blob/main/docs/updates.md).
+
+## Without YouTube or OBS
+
 A full live session runs headless against canned fixtures, without YouTube or OBS:
 
 ```powershell

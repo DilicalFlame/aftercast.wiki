@@ -4,8 +4,6 @@ An animation is a page that can draw any second it is asked for. `aftercast moti
 frame by frame and encodes the frames, up to 4K, with no AI video model. Product videos,
 logo reveals, kinetic type, quotes timed to your own voice, end cards, Blender shots.
 
-![Motion](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/desktop-motion.jpg)
-
 The easy way is the `aftercast-motion` skill (`aftercast skills install`): describe what you
 want, approve the storyboard it draws, then pin notes on frames in the editor's **Motion**
 view until it is right. **Draft** and **Render** run from the same page.

@@ -4,6 +4,8 @@ Pictures over a voice-only recording (a diary, a podcast), or cutaways and overl
 video. One plan, `ai/storyboard.json`, is filled from the [[Asset library]] or free sources
 online, laid on the timeline (`ai/timeline.json`) and rendered over the edit.
 
+![The storyboard of a diary](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/desktop-board.jpg)
+
 The plan is usually written by Claude with the `aftercast-board` skill (`aftercast skills
 install`): ask it to "make a storyboard for this project". By hand:
 

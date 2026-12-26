@@ -14,11 +14,11 @@ each: `{"after_ms": 3000, "author": "ana", "text": "hi", "mod": false, "member":
 "amount": "₹100.00"}`. Save any file in `<home>\overlays\` and OBS reloads the overlays a
 moment later, so you can restyle them while watching.
 
-The command opens [[App|the app]] on the rehearsal (in the app: the three dots on **Go live**, then
+The command opens [[the app|App]] on the rehearsal (in the app: the three dots on **Go live**, then
 **Rehearse**). It is the live page with one thing more, **Play the viewers**: write as a viewer, a
 member or a moderator, ask a question, or send a Super Chat.
 
-![The overlay editor](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/desktop-overlays.jpg)
+![Scenes and overlays](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/desktop-overlays.jpg)
 
 **Edit scenes** opens the Overlays tab, a scene editor: layers on the left,
 the video in the middle with every overlay playing sample content, and the selected

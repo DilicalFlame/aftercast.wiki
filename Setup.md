@@ -2,7 +2,7 @@
 
 ## 1. Home folder
 
-With [[App|the installer]], the welcome page does this step. From a terminal:
+[[The app|App]] makes it by itself, in `aftercast` in your user folder, and its welcome page goes through the steps below. To choose another folder, from a terminal:
 
 ```powershell
 aftercast init --home P:\Streams
@@ -22,7 +22,7 @@ aftercast has no server and no shared Google app. You create a small Google Clou
 4. **Test user.** Under Audience add the Google account that owns your YouTube channel.
 5. **Publish app.** On the Audience page press **Publish app** so the status reads **In production**. While it says **Testing**, Google expires the sign-in after about 7 days. You do not need to submit the app for verification. Verification is only for apps with many users, and you will be the only one.
 6. **OAuth client.** Under Clients create a client of type **Desktop app**, download its JSON and save it as `<home>\state\client_secret.json` (for example `P:\Streams\state\client_secret.json`).
-7. **Sign in.**
+7. **Sign in.** In the app: **Choose your Google key** on the welcome page (it copies the file for you), then **Sign in with Google**. From a terminal:
 
    ```powershell
    aftercast auth login    # a browser opens
@@ -50,12 +50,25 @@ Home screen checks (`aftercast doctor`) show YouTube sign-in status too. To remo
 ## 3. OBS (30.2 or newer)
 
 1. **Tools > WebSocket Server Settings**: enable the server (port 4455) with authentication.
-2. Store the password: `aftercast auth obs` (or set `[obs].password = "env:OBS_PASSWORD"`).
+2. Store the password: on the welcome page or in **Settings, OBS**, with `aftercast auth obs`, or as `[obs].password = "env:OBS_PASSWORD"`.
 3. Create the scenes named in `[obs.scenes]` (defaults: `Code`, `BRB`, `Privacy`,
    `Starting Soon`, `Ending`).
 
 
-## 4. Local models
+## 4. Who writes down your words
+
+Either is enough. The choice is made per project in **Prepare**, or for everything in **Settings, After a stream**.
+
+| | Groq | This computer |
+|---|---|---|
+| Needs | A key from [console.groq.com](https://console.groq.com/keys), put in **Settings, Keys and privacy** or in a project's **Prepare** | An NVIDIA card and a few GB, once |
+| Leaves your computer | The sound and its words (see [Privacy](https://github.com/DilicalFlame/aftercast/blob/main/PRIVACY.md)) | Nothing |
+
+Groq is the default. Keys are kept in Windows Credential Manager.
+
+### The local models
+
+In the app: **Download** on the welcome page or in **Settings, This computer**. From a terminal:
 
 ```powershell
 winget install astral-sh.uv

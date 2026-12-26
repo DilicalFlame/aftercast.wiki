@@ -1,5 +1,10 @@
 # Usage
 
+In [[the app|App]], press **Go live** on Home: it shows what is ready and what is not, and one button starts.
+The rest of this page is the terminal app, which does the same with the keyboard.
+
+![The checks before a stream](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/desktop-go-live.jpg)
+
 ```powershell
 aftercast https://www.youtube.com/live/VIDEO_ID   # start or resume the session for a stream
 aftercast                                         # asks: a livestream or a project, and which series

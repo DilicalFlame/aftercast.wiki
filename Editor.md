@@ -1,6 +1,6 @@
 # The editor
 
-A project opens in its own tab in [[App|the app]]: press it on Home, or from a terminal:
+A project opens in its own tab in [[the app|App]]: press it on Home, or from a terminal:
 
 ```powershell
 aftercast editor                 # Home, with every project

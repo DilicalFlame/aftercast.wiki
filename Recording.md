@@ -1,6 +1,6 @@
 # Recording: `aftercast record`
 
-In [[App|the app]], press **Record** on Home. In the terminal it is the same terminal app, scenes, chapters, key capture and `post` as a stream, with OBS only
+In [[the app|App]], press **Record** on Home. In the terminal it is the same terminal app, scenes, chapters, key capture and `post` as a stream, with OBS only
 recording. Nothing is streamed and YouTube is not used.
 
 ```powershell
