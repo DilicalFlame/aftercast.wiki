@@ -50,6 +50,8 @@ A recording without a picture opens the same way, with its cover in the middle:
 | Key | Action |
 |---|---|
 | `Space` | Play and pause |
+| `,` `.` | One frame back, one frame on |
+| `F` | The player fills the screen; `F` or `Esc` leaves |
 | `Ctrl Z` | Undo anything done to the edit |
 | `M` | Mark this spot, with a note |
 | `[` `]` | Set the ends of the selection at the playhead |
@@ -57,6 +59,9 @@ A recording without a picture opens the same way, with its cover in the middle:
 
 The rest are in Settings, Shortcuts. Right click a word, line, pause or clip for its menu. The
 wheel moves along the timeline and `Ctrl` with the wheel zooms.
+
+Drag the line between two parts to size them: the panels, the right side, the timeline. A double
+click on it gives the first size back.
 
 The cutting rules are on [[Editing]]; the app and `aftercast edit` work on the same undoable
 edits. **Export** makes the file in `out/`.
