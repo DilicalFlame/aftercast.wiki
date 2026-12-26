@@ -23,7 +23,7 @@ recordings here; they play in the order added. The choices are kept for the seri
 
 ![Prepare](https://raw.githubusercontent.com/DilicalFlame/aftercast/main/assets/readme/desktop-prepare.jpg)
 
-## Whole video
+## Video
 
 The words, a line per sentence, beside the picture and over the timeline. Click a word to hear
 from there, cut or restore a line, give a pause its own rule, or rewrite a line.
